@@ -1,0 +1,8 @@
+{
+  "framework": "fastify",
+  "imageUrl": "https://img.alicdn.com/imgextra/i2/O1CN01fbuLWaqiMaC3DWaO_!!6000000004326-0-tps-1585-951.jpg",
+  "description": "基于 Fastify 5 的 ESA Pages 后端模板，通过示例商品搜索 API 演示 JSON Schema 查询参数校验、页码类型转换和响应序列化。",
+  "id": "fastify",
+  "title": "Fastify + Schema 商品搜索",
+  "tags": ["hybrid"]
+}

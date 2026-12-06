@@ -1,0 +1,7 @@
+node_modules/
+/.esbuild-tmp/
+/assets/
+/fc/
+/fc-build/
+/routine/
+/index.zip

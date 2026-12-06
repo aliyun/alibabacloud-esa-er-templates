@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Function Handler Template</title>
+  <link rel="stylesheet" href="style.css" />
+  <script>if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark')</script>
+</head>
+<body>
+  <nav class="nav" aria-label="Template navigation">
+    <div class="container">
+      <div class="pages-brand"><span class="pages-mark" aria-hidden="true">ESA</span> ESA Pages</div>
+      <div class="nav-actions">
+        <a class="code-link" href="#code-example">View code <span aria-hidden="true">↘</span></a>
+        <button class="theme-toggle" type="button" onclick="toggleTheme()" title="Toggle theme" aria-label="Toggle theme">🌙</button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="hero hero-compact">
+      <div class="container">
+        <div>
+          <p class="hero-kicker">Pages template</p>
+          <h1>Function Handler</h1>
+          <p class="tagline">Three handler styles, file-based routes, and live API requests.</p>
+          <a class="try-api-link" href="#api-endpoints">Try the API <span aria-hidden="true">↓</span></a>
+        </div>
+        <figure class="cover-mark" aria-hidden="true">
+          <span class="cover-bolt">⚡︎</span>
+        </figure>
+      </div>
+    </header>
+
+    <section class="route-overview" aria-labelledby="route-overview-title">
+      <div class="container">
+        <h2 id="route-overview-title">API Endpoints</h2>
+        <ul class="route-overview-list">
+          <li class="route-summary">
+            <h3>Node.js handler</h3>
+            <p><span class="route-method">GET</span><code>/api/foo</code></p>
+          </li>
+          <li class="route-summary">
+            <h3>Web Fetch handler</h3>
+            <p><span class="route-method">GET</span><code>/api/health</code></p>
+          </li>
+          <li class="route-summary">
+            <h3>Named HTTP methods</h3>
+            <p><span class="route-method">POST</span><code>/api/items</code></p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="code-example" id="code-example" aria-labelledby="code-example-title">
+      <div class="container">
+        <h2 id="code-example-title">Code example</h2>
+        <pre class="code-block" tabindex="0" aria-label="Source code example"><code><span class="c">// Three handler styles</span>
+<span class="c">// api/foo.js — Node classic</span>
+module.exports = (<span class="k">req</span>, <span class="k">res</span>) => res.<span class="f">end</span>(<span class="f">JSON</span>.<span class="f">stringify</span>({ from: <span class="s">'foo'</span> }))
+
+<span class="c">// api/health.js — Web fetch</span>
+module.exports = { <span class="f">fetch</span>(req) { <span class="k">return</span> Response.<span class="f">json</span>({ ok: <span class="k">true</span> }) } }
+
+<span class="c">// api/items.js — Named HTTP methods</span>
+exports.<span class="k">GET</span> = () => Response.<span class="f">json</span>({ list: [] })
+exports.<span class="k">POST</span> = () => Response.<span class="f">json</span>({ created: <span class="k">true</span> }, { status: <span class="s">201</span> })
+
+<span class="c">// Dynamic routing</span>
+<span class="c">// api/users/[id].js     → /api/users/:id  (single param)</span>
+<span class="c">// api/users/profile.js  → /api/users/profile (static > dynamic priority)</span>
+<span class="c">// api/posts/[...slug].js → /api/posts/*     (catch-all)</span></code></pre>
+      </div>
+    </section>
+
+    <section id="api-endpoints">
+      <div class="container">
+        <h2>Live API demos</h2>
+        <p class="section-desc">Click "Send" to call a handler and inspect its status and response.</p>
+        <div class="endpoint-list" id="endpoint-list"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2>Routing Rules</h2>
+        <p class="section-desc">The platform scans <code>/api/</code> and generates a dispatcher with these priority rules.</p>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <div class="feat-icon">📁</div>
+            <h3>File → Route</h3>
+            <p><code>api/foo.js</code> → <code>/api/foo</code></p>
+          </div>
+          <div class="feature-card">
+            <div class="feat-icon">🎯</div>
+            <h3>Static Priority</h3>
+            <p><code>users/profile</code> wins over <code>users/[id]</code>, which wins over <code>users/[...rest]</code>.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feat-icon">🔄</div>
+            <h3>Dynamic Param</h3>
+            <p><code>[id]</code> matches one segment. Nested routes can combine multiple parameters.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feat-icon">🌐</div>
+            <h3>Catch-All</h3>
+            <p><code>[...slug]</code> matches one or more segments and requires a value.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feat-icon">↪️</div>
+            <h3>Optional Catch-All</h3>
+            <p><code>docs/[[...slug]]</code> matches both <code>/api/docs</code> and deeper paths.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feat-icon">📄</div>
+            <h3>Index Routes</h3>
+            <p><code>api/index.mjs</code> maps to <code>/api</code> and <code>api/users/index.cjs</code> maps to <code>/api/users</code>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Powered by <a href="https://help.aliyun.com/zh/edge-security-acceleration/esa/user-guide/what-is-functions-and-pages" target="_blank" rel="noopener">Alibaba Cloud ESA Functions and Pages</a></p>
+    </div>
+  </footer>
+
+  <script>
+    const ENDPOINTS = [
+      { method: "GET", path: "/api/foo", desc: "Node.js handler using (req, res)" },
+      { method: "GET", path: "/api/health", desc: "Web Fetch handler using { fetch(request) }" },
+      { method: "GET", path: "/api/items", desc: "Named GET export" },
+      { method: "POST", path: "/api/items", desc: "Named POST export returning 201", body: { name: "test item" } },
+      { method: "HEAD", path: "/api/items", desc: "Falls back to GET and returns no response body" },
+      { method: "PATCH", path: "/api/items", desc: "Undeclared method returns 405 with an Allow header" },
+      { method: "GET", path: "/api", desc: "Root index file maps to /api" },
+      { method: "GET", path: "/api/users", desc: "Nested index file maps to /api/users" },
+      { method: "GET", path: "/api/users/profile", desc: "Static route takes priority over dynamic routes" },
+      { method: "GET", path: "/api/users/42", desc: "[id] matches one segment before [...rest]" },
+      { method: "GET", path: "/api/users/a/b", desc: "[...rest] matches multiple segments" },
+      { method: "GET", path: "/api/posts/a/b/c", desc: "Required catch-all [...slug] captures a/b/c" },
+      { method: "GET", path: "/api/posts", desc: "Required catch-all with no segments returns 404" },
+      { method: "GET", path: "/api/docs", desc: "TypeScript optional catch-all returns a null slug" },
+      { method: "GET", path: "/api/docs/start/install", desc: "TypeScript optional catch-all captures start/install" },
+      { method: "GET", path: "/api/teams/core/members/42", desc: "ESM TypeScript route captures both team and member" },
+      { method: "GET", path: "/api/methods", desc: "Named GET handler in TypeScript" },
+      { method: "POST", path: "/api/methods", desc: "Named POST handler in TypeScript" },
+      { method: "PUT", path: "/api/methods", desc: "Named PUT handler in TypeScript" },
+      { method: "PATCH", path: "/api/methods", desc: "Named PATCH handler in TypeScript" },
+      { method: "DELETE", path: "/api/methods", desc: "Named DELETE handler in TypeScript" },
+      { method: "HEAD", path: "/api/methods", desc: "Explicit HEAD export returns 204" },
+      { method: "OPTIONS", path: "/api/methods", desc: "Explicit OPTIONS export returns 204 with Allow" },
+      { method: "GET", path: "/api/nope", desc: "No matching file route returns 404" }
+    ]
+
+    function renderEndpoints() {
+      const list = document.getElementById("endpoint-list")
+      ENDPOINTS.forEach(ep => {
+        const card = document.createElement("div")
+        card.className = "endpoint-card"
+        const head = document.createElement("div")
+        head.className = "endpoint-head"
+        const tag = document.createElement("span")
+        tag.className = "method-tag " + ep.method.toLowerCase()
+        tag.textContent = ep.method
+        const pathEl = document.createElement("span")
+        pathEl.className = "endpoint-path"
+        pathEl.textContent = ep.path
+        head.appendChild(tag); head.appendChild(pathEl)
+        const desc = document.createElement("p")
+        desc.className = "endpoint-desc"; desc.textContent = ep.desc
+        const actions = document.createElement("div")
+        actions.className = "endpoint-actions"
+        const btn = document.createElement("button")
+        btn.className = "btn-test"; btn.type = "button"; btn.textContent = "Send"
+        const respBox = document.createElement("div")
+        respBox.className = "response-box"
+        respBox.setAttribute("role", "status")
+        respBox.innerHTML = '<span class="resp-placeholder">Click "Send" to see the response…</span>'
+        btn.addEventListener("click", () => callEndpoint(ep, respBox, btn))
+        actions.appendChild(btn)
+        card.appendChild(head); card.appendChild(desc)
+        if (ep.body) {
+          const bodyHint = document.createElement("p")
+          bodyHint.className = "endpoint-body"
+          bodyHint.textContent = "Body: " + JSON.stringify(ep.body)
+          card.appendChild(bodyHint)
+        }
+        card.appendChild(actions); card.appendChild(respBox)
+        list.appendChild(card)
+      })
+    }
+
+    async function callEndpoint(ep, respBox, btn) {
+      const original = btn.textContent
+      btn.textContent = ""
+      const spinner = document.createElement("span")
+      spinner.className = "spinner"
+      btn.appendChild(spinner)
+      btn.disabled = true
+      respBox.setAttribute("aria-busy", "true")
+      respBox.textContent = ""
+      try {
+        const opts = { method: ep.method, headers: {} }
+        if (ep.body) {
+          opts.headers["content-type"] = "application/json"
+          opts.body = JSON.stringify(ep.body)
+        }
+        const res = await fetch(ep.path, opts)
+        const text = await res.text()
+        let pretty = text
+        try { pretty = JSON.stringify(JSON.parse(text), null, 2) } catch (e) {}
+        const statusEl = document.createElement("span")
+        statusEl.className = "resp-status " + (res.ok ? "ok" : "err")
+        statusEl.textContent = [res.status, res.statusText].filter(Boolean).join(" ")
+        respBox.appendChild(statusEl)
+        const allow = res.headers.get("Allow")
+        const details = allow ? ["Allow: " + allow] : []
+        details.push(pretty || "No response body.")
+        respBox.appendChild(document.createTextNode("\n" + details.join("\n")))
+      } catch (err) {
+        const statusEl = document.createElement("span")
+        statusEl.className = "resp-status err"
+        statusEl.textContent = "Request failed"
+        respBox.appendChild(statusEl)
+        respBox.appendChild(document.createTextNode("\n" + err.message))
+      } finally {
+        respBox.removeAttribute("aria-busy")
+        btn.disabled = false
+        btn.textContent = original
+      }
+    }
+
+    renderEndpoints()
+  </script>
+  <script>
+    function toggleTheme(){var h=document.documentElement;h.classList.toggle('dark');localStorage.setItem('theme',h.classList.contains('dark')?'dark':'light');var b=document.querySelector('.theme-toggle');if(b)b.textContent=h.classList.contains('dark')?'☀️':'🌙'}
+    (function(){var b=document.querySelector('.theme-toggle');if(b)b.textContent=document.documentElement.classList.contains('dark')?'☀️':'🌙'})()
+  </script>
+</body>
+</html>

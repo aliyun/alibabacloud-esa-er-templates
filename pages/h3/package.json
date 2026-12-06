@@ -1,0 +1,14 @@
+{
+  "name": "esa-pages-h3",
+  "version": "0.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "h3": "^1.13.0"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "framework": "",
+  "imageUrl": "https://img.alicdn.com/imgextra/i1/O1CN01vUUdTtx2sRB3DWaO_!!6000000006906-0-tps-1585-951.jpg",
+  "description": "通过可交互的静态 Assets 页面演示 Function Handler 的索引路由、动态参数及必选和可选通配路由，涵盖 Node req/res、Web Fetch 和 HTTP 方法命名导出写法，以及 JavaScript、TypeScript、CommonJS 和 ES Modules 示例。",
+  "id": "function-handler",
+  "title": "Function Handler · 文件路由与静态 Assets",
+  "tags": ["hybrid"]
+}

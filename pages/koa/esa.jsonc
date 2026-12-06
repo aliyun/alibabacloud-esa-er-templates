@@ -1,0 +1,5 @@
+{
+  "name": "koa",
+  "installCommand": "npm ci",
+  "buildCommand": "npm run --if-present build"
+}

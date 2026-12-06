@@ -1,0 +1,15 @@
+{
+  "name": "esa-pages-fastify",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "fastify": "5.12.8",
+    "@fastify/static": "8.3.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

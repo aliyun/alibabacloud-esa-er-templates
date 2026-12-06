@@ -1,0 +1,8 @@
+{
+  "framework": "koa",
+  "imageUrl": "https://img.alicdn.com/imgextra/i2/O1CN01OS5oItxNaVF3DWaO_!!6000000002615-0-tps-1585-951.jpg",
+  "description": "基于 Koa 的 ESA Pages 后端模板，演示洋葱模型中间件、请求耗时与访问日志，并使用 @koa/router 组织 API 路由。",
+  "id": "koa",
+  "title": "Koa · 访问日志",
+  "tags": ["hybrid"]
+}

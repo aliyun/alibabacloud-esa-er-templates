@@ -1,0 +1,11 @@
+{
+  "name": "esa-pages-node",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

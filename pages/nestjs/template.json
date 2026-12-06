@@ -1,0 +1,8 @@
+{
+  "framework": "nestjs",
+  "imageUrl": "https://img.alicdn.com/imgextra/i2/O1CN01hsNaVoTw1CK3DWaO_!!6000000001272-0-tps-1585-951.jpg",
+  "description": "基于 NestJS、TypeScript 和 ValidationPipe 的 ESA Pages 后端模板，演示控制器、资源列表与创建接口，以及 DTO 请求校验。",
+  "id": "nestjs",
+  "title": "NestJS + ValidationPipe 资源管理",
+  "tags": ["hybrid"]
+}

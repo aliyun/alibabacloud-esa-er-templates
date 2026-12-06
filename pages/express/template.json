@@ -1,0 +1,8 @@
+{
+  "framework": "express",
+  "imageUrl": "https://img.alicdn.com/imgextra/i2/O1CN01YpEdvzPcVOI3DWaO_!!6000000000361-0-tps-1585-951.jpg",
+  "description": "基于 Express 的 ESA Pages 后端模板，使用 app.listen 启动服务，演示异步路由、JSON 回显和全局错误处理中间件。",
+  "id": "express",
+  "title": "Express · 异步路由与错误处理",
+  "tags": ["hybrid"]
+}

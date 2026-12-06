@@ -1,0 +1,8 @@
+{
+  "framework": "node",
+  "imageUrl": "https://img.alicdn.com/imgextra/i1/O1CN013VcGO7lflwJ3DWaO_!!6000000004240-0-tps-1585-951.jpg",
+  "description": "使用 Node.js 内置的 http、URL 和 fs，演示原生路由匹配、JSON 请求处理和静态文件托管。",
+  "id": "node",
+  "title": "Node.js · 原生 HTTP 路由",
+  "tags": ["hybrid"]
+}

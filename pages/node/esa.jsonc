@@ -1,0 +1,5 @@
+{
+  "name": "node",
+  "installCommand": "",
+  "buildCommand": "npm run --if-present build"
+}

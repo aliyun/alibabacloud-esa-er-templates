@@ -1,0 +1,8 @@
+{
+  "framework": "hono",
+  "imageUrl": "https://img.alicdn.com/imgextra/i3/O1CN01DngDUI9rjIJ3DWaO_!!6000000006519-0-tps-1585-951.jpg",
+  "description": "基于 Hono 的 ESA Pages 后端模板，使用 Web Fetch 处理请求，通过用户问候卡和 JSON 回显演示中间件及动态路由。",
+  "id": "hono",
+  "title": "Hono · 问候卡",
+  "tags": ["hybrid"]
+}

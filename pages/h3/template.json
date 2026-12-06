@@ -1,0 +1,8 @@
+{
+  "framework": "h3",
+  "imageUrl": "https://img.alicdn.com/imgextra/i3/O1CN013Z2vrYpjEfG3DWaO_!!6000000005302-0-tps-1585-951.jpg",
+  "description": "基于 H3 的 ESA Pages 后端模板，使用 createRouter 和 eventHandler 定义健康检查、动态用户路由和 JSON 回显，并通过 toNodeListener 在 Node.js 上运行。",
+  "id": "h3",
+  "title": "H3 · 动态路由与 JSON API",
+  "tags": ["hybrid"]
+}
