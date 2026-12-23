@@ -1,0 +1,169 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { messages } from "../i18n/messages";
+
+export const prerender = false;
+
+const renderedAt = new Date().toISOString();
+const requestId = crypto.randomUUID().slice(0, 8);
+
+const inspectedHeaders = [
+  "host",
+  "user-agent",
+  "accept-language",
+  "accept-encoding",
+  "x-forwarded-for",
+  "x-forwarded-proto",
+].map((name) => ({
+  name,
+  value: Astro.request.headers.get(name),
+}));
+
+const queryEntries = Array.from(Astro.url.searchParams.entries());
+---
+
+<Layout titleKey="ssr.pageTitle">
+  <div class="space-y-8">
+    <header class="border-t-2 border-[var(--ink)] pt-5">
+      <div class="flex flex-wrap items-center gap-2">
+        <span
+          class="rounded-xs border border-orange-200 bg-orange-50 px-2 py-0.5 font-mono text-[11px] font-medium text-orange-800"
+          data-i18n="ssr.badge"
+        >
+          {messages.en["ssr.badge"]}
+        </span>
+        <span class="font-mono text-xs text-[var(--ink-muted)]">
+          export const prerender = false
+        </span>
+      </div>
+      <h1
+        class="mt-3 text-2xl font-semibold tracking-tight text-[var(--ink)]"
+        data-i18n="ssr.title"
+      >
+        {messages.en["ssr.title"]}
+      </h1>
+      <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--ink-secondary)]">
+        <span data-i18n="ssr.descBefore">{messages.en["ssr.descBefore"]}</span>{" "}
+        <code class="rounded-xs bg-[var(--surface-subtle)] px-1 py-0.5 text-xs">
+          prerender = false
+        </code><span data-i18n="ssr.descAfter">{messages.en["ssr.descAfter"]}</span>
+      </p>
+    </header>
+
+    <section data-ssr-request-id={requestId} class="grid gap-4 sm:grid-cols-3">
+      <div class="rounded-sm border border-[var(--border)] bg-[var(--surface)] p-4">
+        <div
+          class="text-[11px] uppercase tracking-wider text-[var(--ink-muted)]"
+          data-i18n="ssr.renderedAt"
+        >
+          {messages.en["ssr.renderedAt"]}
+        </div>
+        <div class="mt-1.5 font-mono text-sm font-semibold text-[var(--ink)]">
+          {renderedAt}
+        </div>
+      </div>
+      <div class="rounded-sm border border-[var(--border)] bg-[var(--surface)] p-4">
+        <div
+          class="text-[11px] uppercase tracking-wider text-[var(--ink-muted)]"
+          data-i18n="ssr.requestId"
+        >
+          {messages.en["ssr.requestId"]}
+        </div>
+        <div class="mt-1.5 font-mono text-sm font-semibold text-[var(--accent)]">
+          {requestId}
+        </div>
+      </div>
+      <div class="rounded-sm border border-[var(--border)] bg-[var(--surface)] p-4">
+        <div
+          class="text-[11px] uppercase tracking-wider text-[var(--ink-muted)]"
+          data-i18n="ssr.serverRuntime"
+        >
+          {messages.en["ssr.serverRuntime"]}
+        </div>
+        <div class="mt-1.5 font-mono text-sm font-semibold text-[var(--ink)]">
+          Node {process.version}
+        </div>
+      </div>
+    </section>
+
+    <section class="rounded-sm border border-[var(--border)] bg-[var(--surface)] p-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2
+          class="m-0 text-xs font-semibold uppercase tracking-wider text-[var(--ink-muted)]"
+          data-i18n="ssr.queryHeading"
+        >
+          {messages.en["ssr.queryHeading"]}
+        </h2>
+        <div class="flex flex-wrap gap-2 font-mono text-xs">
+          <a
+            href="/ssr?env=preview&debug=1"
+            class="rounded-xs border border-[var(--border)] bg-[var(--surface-subtle)] px-2.5 py-1 text-[var(--ink)] no-underline hover:border-[var(--ink)]"
+          >
+            ?env=preview&amp;debug=1
+          </a>
+          <a
+            href="/ssr?filter=active&page=2"
+            class="rounded-xs border border-[var(--border)] bg-[var(--surface-subtle)] px-2.5 py-1 text-[var(--ink)] no-underline hover:border-[var(--ink)]"
+          >
+            ?filter=active&amp;page=2
+          </a>
+          <a
+            href="/ssr"
+            class="rounded-xs border border-[var(--border)] px-2.5 py-1 text-[var(--ink-muted)] no-underline hover:text-[var(--ink)]"
+            data-i18n="ssr.reset"
+          >
+            {messages.en["ssr.reset"]}
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-4 rounded-xs border border-[var(--border)] bg-[var(--bg)] p-3 font-mono text-xs">
+        {
+          queryEntries.length === 0 ? (
+            <span class="text-[var(--ink-muted)]" data-i18n="ssr.queryEmpty">
+              {messages.en["ssr.queryEmpty"]}
+            </span>
+          ) : (
+            <dl class="m-0 grid gap-2 sm:grid-cols-2">
+              {queryEntries.map(([key, value]) => (
+                <div class="flex gap-2">
+                  <dt class="text-[var(--ink-muted)]">{key}:</dt>
+                  <dd class="m-0 font-semibold text-[var(--ink)]">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          )
+        }
+      </div>
+    </section>
+
+    <section class="rounded-sm border border-[var(--border)] bg-[var(--surface)]">
+      <div class="border-b border-[var(--border)] px-5 py-3">
+        <h2
+          class="m-0 text-xs font-semibold uppercase tracking-wider text-[var(--ink-muted)]"
+          data-i18n="ssr.headersHeading"
+        >
+          {messages.en["ssr.headersHeading"]}
+        </h2>
+      </div>
+      <div class="divide-y divide-[var(--border)]">
+        {
+          inspectedHeaders.map((header) => (
+            <div class="grid gap-1 px-5 py-3 sm:grid-cols-12 sm:gap-4">
+              <div class="font-mono text-xs font-medium text-[var(--ink-muted)] sm:col-span-3">
+                {header.name}
+              </div>
+              <div class="break-all font-mono text-xs text-[var(--ink)] sm:col-span-9">
+                {header.value !== null ? (
+                  header.value
+                ) : (
+                  <span data-i18n="ssr.headerMissing">{messages.en["ssr.headerMissing"]}</span>
+                )}
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+  </div>
+</Layout>

@@ -1,0 +1,4 @@
+{
+  "name": "astro-hybrid",
+  "installCommand": "npm ci"
+}

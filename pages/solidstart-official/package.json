@@ -1,0 +1,21 @@
+{
+  "name": "solidstart-official",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@solidjs/meta": "^0.29.4",
+    "@solidjs/router": "^1.0.0",
+    "@solidjs/start": "^2.2.4",
+    "nitro": "^3.0.261103-rc",
+    "solid-js": "^1.9.15",
+    "unstorage": "^2.0.0-alpha.10",
+    "vite": "^8.1.5"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

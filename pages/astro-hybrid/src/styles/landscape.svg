@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" fill="none">
+  <defs>
+    <radialGradient id="sky">
+      <stop stop-color="#ff9072"/><stop offset=".45" stop-color="#bc50ed" stop-opacity=".7"/><stop offset="1" stop-color="#7a2aff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="horizon" x2="0" y2="1">
+      <stop stop-color="#fff7c7"/><stop offset=".02" stop-color="#ff9449"/>
+      <stop offset=".08" stop-color="#e95881"/><stop offset=".32" stop-color="#5f2f9b"/>
+      <stop offset="1" stop-color="#170f36" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="flame" x2="0" y2="1"><stop stop-color="#ff5d91"/><stop offset="1" stop-color="#ffc448"/></linearGradient>
+    <pattern id="stars" width="174" height="137" patternUnits="userSpaceOnUse" fill="white">
+      <circle cx="17" cy="19" r="1.2"/><circle cx="106" cy="57" r="1.5"/><circle cx="58" cy="94" r=".8"/>
+      <circle cx="115" cy="124" r=".8"/><circle cx="156" cy="33" r=".7"/>
+    </pattern>
+    <path id="star" d="M0-13Q1 0 10 0Q1 1 0 13Q-1 1-10 0Q-1-1 0-13" fill="#fff2e1"/>
+  </defs>
+  <ellipse cx="346" cy="245" rx="310" ry="250" fill="url(#sky)"/>
+  <ellipse cx="337" cy="200" rx="308" ry="191" fill="url(#stars)"/>
+  <g transform="rotate(-17 352 216)">
+    <ellipse cx="352" cy="216" rx="282" ry="72" stroke="#f5bcff" opacity=".45"/>
+    <ellipse cx="352" cy="216" rx="260" ry="61" stroke="#ffd0fc" opacity=".25"/>
+    <circle cx="127" cy="173" r="5" fill="#ffbbad"/>
+  </g>
+  <path d="M46 440Q346 191 648 440Z" fill="url(#horizon)"/>
+  <path d="M259 231L309 88Q312 80 321 80H369Q378 80 381 88L431 231Q408 216 380 212L346 111L312 212Q282 216 259 231Z" fill="#fff"/>
+  <path d="M301 229Q349 258 391 226Q399 266 361 276Q344 280 347 301Q327 294 327 271Q312 269 314 281Q296 263 301 229Z" fill="url(#flame)"/>
+  <use href="#star" x="142" y="129"/><use href="#star" x="483" y="91"/><use href="#star" x="521" y="252"/>
+</svg>

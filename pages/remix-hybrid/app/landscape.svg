@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" fill="none">
+  <defs>
+    <path id="r" fill-rule="evenodd" d="M157 90H323C441 90 455 201 389 231C428 245 431 274 431 326H349C349 281 340 267 300 267H157V204H318C353 204 353 161 318 161H157ZM157 279H238V326H157Z"/>
+    <pattern id="lines" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <rect width="2" height="7" fill="#adc8ff" opacity=".45"/>
+    </pattern>
+  </defs>
+  <circle cx="343" cy="218" r="208" fill="url(#lines)"/>
+  <g transform="translate(12 -8) skewX(-5)">
+    <use href="#r" x="95" y="46" fill="#080a43"/>
+    <use href="#r" x="83" y="39" fill="#ff5dbb"/>
+    <use href="#r" x="70" y="32" fill="#ffe55e"/>
+    <use href="#r" x="56" y="24" fill="#baff36"/>
+    <use href="#r" x="43" y="16" fill="#00e4fa"/>
+    <use href="#r" x="30" y="8" fill="#131333"/>
+    <use href="#r" x="17" fill="white"/>
+  </g>
+  <path d="M59 218H4M110 260H51M541 194H624M519 231H581M111 159H69" stroke="#a6eaff" stroke-width="3"/>
+</svg>

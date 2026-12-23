@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" fill="none">
+  <defs>
+    <linearGradient id="mist" x2="0" y2="1"><stop stop-color="#68dfb6"/><stop offset="1" stop-color="#d3ffe6"/></linearGradient>
+    <linearGradient id="ridge" x2="1" y2=".3"><stop stop-color="#00c683"/><stop offset="1" stop-color="#006651"/></linearGradient>
+    <linearGradient id="fog"><stop stop-color="white" stop-opacity="0"/><stop offset=".24" stop-color="white"/></linearGradient>
+    <mask id="fade"><rect width="640" height="440" fill="url(#fog)"/></mask>
+  </defs>
+  <g mask="url(#fade)">
+    <circle cx="422" cy="213" r="177" fill="#f7fff9"/>
+    <g stroke="#88dabc" opacity=".55">
+      <circle cx="422" cy="213" r="193"/><circle cx="422" cy="213" r="208"/>
+      <path d="M34 164H210m324-33h96M73 180H169m387 14h90"/>
+    </g>
+    <path d="M0 359L98 305L156 269L206 277L315 193L434 222L570 140L609 162L640 121V440H0" fill="url(#mist)"/>
+    <path d="M0 420L182 286L224 312L337 252L416 304L549 220L580 235L640 183V440H0" fill="#4bce9f"/>
+    <path d="M0 440L206 353L340 378L502 282L585 290L640 248V440" fill="url(#ridge)"/>
+    <path d="M253 440L487 371L562 366L640 316V440" fill="#00483d"/>
+    <path d="M170 287L287 85Q298 65 310 85L425 287ZM326 287L417 132Q429 112 441 132L532 287Z" stroke="#ebfff4" stroke-width="37" stroke-linejoin="round"/>
+    <path d="M170 287L287 85Q298 65 310 85L425 287ZM326 287L417 132Q429 112 441 132L532 287Z" stroke="#00cb79" stroke-width="27" stroke-linejoin="round"/>
+  </g>
+</svg>

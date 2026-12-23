@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" fill="none">
+  <defs>
+    <pattern id="roads" width="90" height="70" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)">
+      <path d="M0 0H90V70H0ZM45 0V70" stroke="#dfdfdc" stroke-width="2"/>
+    </pattern>
+    <radialGradient id="vignette"><stop offset=".62" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+    <mask id="map"><rect width="640" height="440" fill="url(#vignette)"/></mask>
+    <circle id="stop" r="16" fill="white" stroke="#16161a" stroke-width="9"/>
+  </defs>
+  <g mask="url(#map)">
+    <rect width="640" height="440" fill="url(#roads)"/>
+    <g stroke-width="8" stroke-linecap="round">
+      <path stroke="#17171b" d="M122 0V151Q122 172 143 193L223 273Q242 292 264 292H489Q514 292 528 308L653 433"/>
+      <path stroke="#aaaeb4" d="M0 79H451Q482 79 482 112V167Q482 194 504 194H640M241 440V353Q241 332 262 311L540 33"/>
+      <path stroke="#ff424f" d="M30 440V376L315 91Q327 79 352 79H530L640 5M482 184V440"/>
+    </g>
+  </g>
+  <path stroke="#ff394a" stroke-width="56" stroke-linecap="round" d="M238 292C311 292 340 274 340 218S317 132 359 132C402 132 390 181 403 207S449 215 475 215"/>
+  <g fill="#17171b"><circle cx="132" cy="292" r="34"/><circle cx="237" cy="187" r="34"/><circle cx="487" cy="292" r="34"/></g>
+  <use href="#stop" x="124" y="79"/><use href="#stop" x="481" y="79"/><use href="#stop" x="240" y="362"/>
+  <circle cx="238" cy="292" r="10" fill="white"/><circle cx="475" cy="215" r="10" fill="white"/>
+</svg>

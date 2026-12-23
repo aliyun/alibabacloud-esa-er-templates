@@ -42,7 +42,7 @@ async function StreamedStage({
     <div className="rounded-sm border border-[var(--border)] bg-[var(--surface)] p-5">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
         <div className="flex items-center gap-2.5">
-          <span className="font-mono text-xs font-semibold text-emerald-700">
+          <span data-stage={stageIndex} className="font-mono text-xs font-semibold text-emerald-700">
             {stageNumber}
           </span>
           <h2 className="text-sm font-semibold text-[var(--ink)]">

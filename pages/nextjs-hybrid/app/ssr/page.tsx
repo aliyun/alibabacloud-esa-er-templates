@@ -67,7 +67,7 @@ export default async function SsrPage({ searchParams }: SsrPageProps) {
         </p>
       </header>
 
-      <section className="grid gap-4 sm:grid-cols-3">
+      <section data-ssr-request-id={requestId} className="grid gap-4 sm:grid-cols-3">
         <div className="rounded-sm border border-[var(--border)] bg-[var(--surface)] p-4">
           <div className="text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
             <T k="ssr.card.renderedAt" />

@@ -1,0 +1,5 @@
+{
+  "name": "vike-official",
+  "framework": "vike",
+  "installCommand": "npm ci"
+}

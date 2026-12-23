@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useLocale } from "../i18n/LocaleProvider";
 
 interface ResponseRecord {
-  id: string;
+  id: number;
   method: "GET" | "POST";
   url: string;
   status: number;
@@ -32,8 +32,10 @@ export function ApiWorkbench() {
   const [busy, setBusy] = useState<"GET" | "POST" | null>(null);
   const [active, setActive] = useState<ResponseRecord | null>(null);
   const [history, setHistory] = useState<ResponseRecord[]>([]);
+  const nextRecordId = useRef(1);
 
   async function executeRequest(method: "GET" | "POST") {
+    const id = nextRecordId.current++;
     setBusy(method);
     const start = performance.now();
     const url =
@@ -62,7 +64,7 @@ export function ApiWorkbench() {
       }
 
       const record: ResponseRecord = {
-        id: crypto.randomUUID().slice(0, 6),
+        id,
         method,
         url,
         status: res.status,
@@ -70,7 +72,7 @@ export function ApiWorkbench() {
         headers: {
           "content-type": res.headers.get("content-type") ?? "-",
           "cache-control": res.headers.get("cache-control") ?? "-",
-          "x-esa-request-id": res.headers.get("x-esa-request-id") ?? "-",
+          "x-demo-request-id": res.headers.get("x-demo-request-id") ?? "-",
         },
         body: formatted,
         at: new Date().toISOString().slice(11, 19),
@@ -81,7 +83,7 @@ export function ApiWorkbench() {
     } catch (err) {
       const isError = err instanceof Error;
       const record: ResponseRecord = {
-        id: crypto.randomUUID().slice(0, 6),
+        id,
         method,
         url,
         status: 0,

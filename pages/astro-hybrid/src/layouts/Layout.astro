@@ -1,0 +1,306 @@
+---
+import "../styles/global.css";
+import { messages, type MessageKey } from "../i18n/messages";
+
+interface Props {
+  title?: string;
+  titleKey?: MessageKey;
+  description?: string;
+}
+
+const {
+  title,
+  titleKey,
+  description = "Hybrid rendering reference template built with Astro 7 for Alibaba Cloud ESA Pages.",
+} = Astro.props;
+
+const resolvedTitle = titleKey ? messages.en[titleKey] : title;
+const fullTitle = resolvedTitle
+  ? `${resolvedTitle} · ESA Astro Hybrid Rendering Template`
+  : "ESA Astro Hybrid Rendering Template";
+
+const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
+
+const navItems: Array<{ href: string; labelKey: MessageKey }> = [
+  { href: "/", labelKey: "nav.overview" },
+  { href: "/ssg", labelKey: "nav.ssg" },
+  { href: "/isr", labelKey: "nav.isr" },
+  { href: "/isr-route", labelKey: "nav.isrRoute" },
+  { href: "/ssr", labelKey: "nav.ssr" },
+  { href: "/streaming", labelKey: "nav.streaming" },
+  { href: "/image", labelKey: "nav.image" },
+  { href: "/api-demo", labelKey: "nav.api" },
+  { href: "/session", labelKey: "nav.session" },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{fullTitle}</title>
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <header class="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--bg)]/95 backdrop-blur-xs">
+      <div class="mx-auto max-w-5xl px-5 sm:px-8">
+        <div class="flex h-11 items-center justify-between gap-4">
+          <div class="flex min-w-0 items-center gap-2.5">
+            <a
+              href="/"
+              class="flex shrink-0 items-center gap-2 text-sm font-semibold tracking-tight text-[var(--ink)] no-underline"
+            >
+              <span class="framework-logo" aria-hidden="true"></span>
+              <span class="whitespace-nowrap" data-i18n="brand.name">
+                {messages.en["brand.name"]}
+              </span>
+            </a>
+            <span class="hidden whitespace-nowrap rounded-sm border border-[var(--border)] bg-[var(--surface)] px-1.5 py-0.5 font-mono text-[11px] leading-none text-[var(--ink-muted)] sm:inline-block">
+              Astro 7.4
+            </span>
+          </div>
+
+          <div
+            role="group"
+            aria-label={messages.en["a11y.languageSwitcher"]}
+            data-i18n-aria-label="a11y.languageSwitcher"
+            class="inline-flex shrink-0 items-center rounded-sm border border-[var(--border)] bg-[var(--surface)] p-0.5 font-mono text-[11px]"
+          >
+            <button
+              type="button"
+              data-lang-switch="en"
+              aria-pressed="true"
+              class="cursor-pointer rounded-xs px-2 py-0.5 font-medium transition-colors bg-[var(--ink)] text-white"
+            >
+              EN
+            </button>
+            <button
+              type="button"
+              data-lang-switch="zh"
+              aria-pressed="false"
+              class="cursor-pointer rounded-xs px-2 py-0.5 font-medium transition-colors text-[var(--ink-secondary)] hover:text-[var(--ink)]"
+            >
+              中文
+            </button>
+          </div>
+        </div>
+
+        <nav
+          aria-label={messages.en["a11y.primaryNav"]}
+          data-i18n-aria-label="a11y.primaryNav"
+          class="flex flex-wrap items-center gap-1 border-t border-[var(--border)]/60 py-1.5"
+        >
+          {
+            navItems.map((item) => {
+              const active = currentPath === item.href;
+              return (
+                <a
+                  href={item.href}
+                  data-i18n={item.labelKey}
+                  class={`whitespace-nowrap rounded-sm px-2 py-1 text-xs font-medium no-underline transition-colors ${
+                    active
+                      ? "bg-[var(--ink)] text-white"
+                      : "text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)]"
+                  }`}
+                >
+                  {messages.en[item.labelKey]}
+                </a>
+              );
+            })
+          }
+        </nav>
+      </div>
+    </header>
+
+    <main class="mx-auto w-full max-w-5xl flex-1 px-5 py-10 sm:px-8 sm:py-12">
+      <slot />
+    </main>
+
+    <footer class="border-t border-[var(--border)] bg-[var(--surface)]">
+      <div class="mx-auto flex max-w-5xl flex-col gap-2 px-5 py-5 text-xs text-[var(--ink-muted)] sm:flex-row sm:items-center sm:justify-between sm:px-8">
+        <p class="m-0" data-i18n="footer.left">
+          {messages.en["footer.left"]}
+        </p>
+        <p class="m-0 font-mono" data-i18n="footer.right">
+          {messages.en["footer.right"]}
+        </p>
+      </div>
+    </footer>
+
+    <script is:inline define:vars={{ messages, titleKey: titleKey ?? null, fallbackTitle: title ?? null }}>
+      (() => {
+        const STORAGE_KEY = "esa-locale";
+        const ACTIVE_CLS = "cursor-pointer rounded-xs px-2 py-0.5 font-medium transition-colors bg-[var(--ink)] text-white";
+        const INACTIVE_CLS = "cursor-pointer rounded-xs px-2 py-0.5 font-medium transition-colors text-[var(--ink-secondary)] hover:text-[var(--ink)]";
+
+        let currentLocale = "en";
+        try {
+          const saved = window.localStorage.getItem(STORAGE_KEY);
+          if (saved === "zh" || saved === "en") {
+            currentLocale = saved;
+          }
+        } catch {
+          // Ignore storage access errors
+        }
+
+        const listeners = new Set();
+
+        function interpolate(template, vars) {
+          if (!vars) return template;
+          return template.replace(/\{(\w+)\}/g, (_, name) =>
+            Object.prototype.hasOwnProperty.call(vars, name) ? String(vars[name]) : `{${name}}`
+          );
+        }
+
+        function t(key, vars) {
+          const dict = messages[currentLocale] || messages.en;
+          const raw =
+            Object.prototype.hasOwnProperty.call(dict, key)
+              ? dict[key]
+              : Object.prototype.hasOwnProperty.call(messages.en, key)
+                ? messages.en[key]
+                : key;
+          return interpolate(raw, vars);
+        }
+
+        function parseVars(el) {
+          const raw = el.getAttribute("data-i18n-vars");
+          if (!raw) return undefined;
+          try {
+            return JSON.parse(raw);
+          } catch {
+            return undefined;
+          }
+        }
+
+        function translateElement(el) {
+          if (!el || el.nodeType !== 1) return;
+          const vars = parseVars(el);
+
+          const textKey = el.getAttribute("data-i18n");
+          if (textKey) {
+            el.textContent = t(textKey, vars);
+          }
+
+          const placeholderKey = el.getAttribute("data-i18n-placeholder");
+          if (placeholderKey) {
+            el.setAttribute("placeholder", t(placeholderKey, vars));
+          }
+
+          const titleAttrKey = el.getAttribute("data-i18n-title");
+          if (titleAttrKey) {
+            el.setAttribute("title", t(titleAttrKey, vars));
+          }
+
+          const ariaLabelKey = el.getAttribute("data-i18n-aria-label");
+          if (ariaLabelKey) {
+            el.setAttribute("aria-label", t(ariaLabelKey, vars));
+          }
+        }
+
+        function translateTree(root) {
+          if (!root) return;
+          if (root.nodeType === 1) {
+            translateElement(root);
+          }
+          const nodes = root.querySelectorAll(
+            "[data-i18n], [data-i18n-placeholder], [data-i18n-title], [data-i18n-aria-label]"
+          );
+          for (let i = 0; i < nodes.length; i += 1) {
+            translateElement(nodes[i]);
+          }
+        }
+
+        function syncControls() {
+          document.documentElement.lang = currentLocale === "zh" ? "zh-CN" : "en";
+          const buttons = document.querySelectorAll("[data-lang-switch]");
+          for (let i = 0; i < buttons.length; i += 1) {
+            const btn = buttons[i];
+            const lang = btn.getAttribute("data-lang-switch");
+            const active = lang === currentLocale;
+            btn.className = active ? ACTIVE_CLS : INACTIVE_CLS;
+            btn.setAttribute("aria-pressed", active ? "true" : "false");
+          }
+          if (titleKey) {
+            document.title = t("site.titleWithPage", { page: t(titleKey) });
+          } else if (fallbackTitle) {
+            document.title = t("site.titleWithPage", { page: fallbackTitle });
+          } else {
+            document.title = t("site.title");
+          }
+        }
+
+        function applyLocale(notify) {
+          syncControls();
+          translateTree(document);
+          if (notify) {
+            listeners.forEach((fn) => {
+              try {
+                fn(currentLocale);
+              } catch {
+                // Keep other listeners running
+              }
+            });
+          }
+        }
+
+        function setLocale(next) {
+          const normalized = next === "zh" ? "zh" : "en";
+          if (normalized === currentLocale) return;
+          currentLocale = normalized;
+          try {
+            window.localStorage.setItem(STORAGE_KEY, currentLocale);
+          } catch {
+            // Ignore storage access errors
+          }
+          applyLocale(true);
+        }
+
+        function getLocale() {
+          return currentLocale;
+        }
+
+        function onChange(fn) {
+          listeners.add(fn);
+          return () => listeners.delete(fn);
+        }
+
+        window.__esaI18n = {
+          getLocale,
+          setLocale,
+          t,
+          onChange,
+        };
+
+        const switchButtons = document.querySelectorAll("[data-lang-switch]");
+        for (let i = 0; i < switchButtons.length; i += 1) {
+          switchButtons[i].addEventListener("click", (event) => {
+            const target = event.currentTarget;
+            if (target && target.getAttribute) {
+              setLocale(target.getAttribute("data-lang-switch"));
+            }
+          });
+        }
+
+        applyLocale(false);
+
+        const mainEl = document.querySelector("main");
+        if (mainEl && typeof MutationObserver !== "undefined") {
+          const observer = new MutationObserver((mutations) => {
+            for (let i = 0; i < mutations.length; i += 1) {
+              const added = mutations[i].addedNodes;
+              for (let j = 0; j < added.length; j += 1) {
+                const node = added[j];
+                if (node.nodeType === 1) {
+                  translateTree(node);
+                }
+              }
+            }
+          });
+          observer.observe(mainEl, { childList: true, subtree: true });
+        }
+      })();
+    </script>
+  </body>
+</html>

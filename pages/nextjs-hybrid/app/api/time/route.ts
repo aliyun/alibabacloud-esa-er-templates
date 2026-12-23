@@ -20,7 +20,7 @@ export async function GET(request: NextRequest) {
     {
       headers: {
         "Cache-Control": "no-store",
-        "X-ESA-Request-Id": requestId,
+        "X-Demo-Request-Id": requestId,
       },
     }
   );

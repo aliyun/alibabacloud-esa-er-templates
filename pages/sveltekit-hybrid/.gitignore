@@ -1,0 +1,9 @@
+node_modules/
+.svelte-kit/
+build/
+.esa/
+.pcg/
+.env
+.env.*
+!.env.example
+.DS_Store

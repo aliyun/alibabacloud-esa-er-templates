@@ -1,0 +1,328 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { messages, type MessageKey } from "../i18n/messages";
+
+const builtAt = new Date().toISOString();
+
+const routes: Array<{
+  path: string;
+  modeKey: MessageKey;
+  badgeClass: string;
+  directive?: string;
+  directiveKey?: MessageKey;
+  summaryKey: MessageKey;
+}> = [
+  {
+    path: "/ssg",
+    modeKey: "overview.route.ssg.mode",
+    badgeClass: "bg-stone-100 text-stone-700 border-stone-200",
+    directiveKey: "overview.route.ssg.directive",
+    summaryKey: "overview.route.ssg.summary",
+  },
+  {
+    path: "/isr",
+    modeKey: "overview.route.isr.mode",
+    badgeClass: "bg-amber-50 text-amber-800 border-amber-200",
+    directive: "Astro.cache.set({ maxAge: 10, swr: 60 })",
+    summaryKey: "overview.route.isr.summary",
+  },
+  {
+    path: "/isr-route",
+    modeKey: "overview.route.isrRoute.mode",
+    badgeClass: "bg-amber-50 text-amber-800 border-amber-200",
+    directive: 'esa({ isr: { routes: { "/isr-route": { expiration: 10, swr: 60 } } } })',
+    summaryKey: "overview.route.isrRoute.summary",
+  },
+  {
+    path: "/ssr",
+    modeKey: "overview.route.ssr.mode",
+    badgeClass: "bg-orange-50 text-orange-800 border-orange-200",
+    directive: "export const prerender = false",
+    summaryKey: "overview.route.ssr.summary",
+  },
+  {
+    path: "/streaming",
+    modeKey: "overview.route.streaming.mode",
+    badgeClass: "bg-emerald-50 text-emerald-800 border-emerald-200",
+    directive: "HTML Stream + server:defer",
+    summaryKey: "overview.route.streaming.summary",
+  },
+  {
+    path: "/image",
+    modeKey: "overview.route.image.mode",
+    badgeClass: "bg-sky-50 text-sky-800 border-sky-200",
+    directive: "astro:assets (/_image)",
+    summaryKey: "overview.route.image.summary",
+  },
+  {
+    path: "/api-demo",
+    modeKey: "overview.route.api.mode",
+    badgeClass: "bg-zinc-100 text-zinc-800 border-zinc-200",
+    directive: "src/pages/api/*.ts",
+    summaryKey: "overview.route.api.summary",
+  },
+  {
+    path: "/session",
+    modeKey: "overview.route.session.mode",
+    badgeClass: "bg-rose-50 text-rose-800 border-rose-200",
+    directive: "Astro.session (@alicloud-esa/astro)",
+    summaryKey: "overview.route.session.summary",
+  },
+];
+---
+
+<Layout>
+  <div class="framework-home space-y-10">
+    <section class="hero">
+      <div class="hero-kicker">
+        <span data-i18n="overview.eyebrowLeft">{messages.en["overview.eyebrowLeft"]}</span>
+        <span aria-hidden="true">/</span>
+        <span data-i18n="overview.eyebrowRight">{messages.en["overview.eyebrowRight"]}</span>
+      </div>
+      <h1 data-i18n="overview.title">
+        {messages.en["overview.title"]}
+      </h1>
+      <p data-i18n="overview.description">
+        {messages.en["overview.description"]}
+      </p>
+      <div class="hero-actions">
+        <a href="#matrix-heading">
+          <span data-i18n="hero.routes">{messages.en["hero.routes"]}</span> <span aria-hidden="true">↓</span>
+        </a>
+        <a href="/ssr">
+          <span data-i18n="hero.ssr">{messages.en["hero.ssr"]}</span> <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section aria-labelledby="matrix-heading">
+      <div class="mb-3 flex items-baseline justify-between">
+        <h2
+          id="matrix-heading"
+          class="m-0 text-xs font-semibold uppercase tracking-wider text-[var(--ink-muted)]"
+          data-i18n="overview.matrixHeading"
+        >
+          {messages.en["overview.matrixHeading"]}
+        </h2>
+        <span
+          class="font-mono text-xs text-[var(--ink-muted)]"
+          data-i18n="overview.routesCount"
+          data-i18n-vars={JSON.stringify({ count: routes.length })}
+        >
+          {routes.length} routes configured
+        </span>
+      </div>
+
+      <div class="overflow-hidden rounded-sm border border-[var(--border)] bg-[var(--surface)]">
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse text-left text-sm">
+            <thead>
+              <tr class="border-b border-[var(--border)] bg-[var(--surface-subtle)] text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
+                <th class="px-4 py-3" data-i18n="overview.colRoute">{messages.en["overview.colRoute"]}</th>
+                <th class="px-4 py-3" data-i18n="overview.colMode">{messages.en["overview.colMode"]}</th>
+                <th class="px-4 py-3" data-i18n="overview.colConfig">{messages.en["overview.colConfig"]}</th>
+                <th class="px-4 py-3" data-i18n="overview.colBehavior">{messages.en["overview.colBehavior"]}</th>
+                <th class="px-4 py-3 text-right" data-i18n="overview.colInspect">{messages.en["overview.colInspect"]}</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)]">
+              {
+                routes.map((route) => (
+                  <tr class="transition-colors hover:bg-[var(--bg)]">
+                    <td class="whitespace-nowrap px-4 py-3.5 font-mono text-xs font-semibold text-[var(--ink)]">
+                      {route.path}
+                    </td>
+                    <td class="whitespace-nowrap px-4 py-3.5">
+                      <span
+                        class={`inline-block rounded-xs border px-2 py-0.5 font-mono text-[11px] font-medium ${route.badgeClass}`}
+                        data-i18n={route.modeKey}
+                      >
+                        {messages.en[route.modeKey]}
+                      </span>
+                    </td>
+                    <td
+                      class="whitespace-nowrap px-4 py-3.5 font-mono text-xs text-[var(--ink-secondary)]"
+                      data-i18n={route.directiveKey}
+                    >
+                      {route.directiveKey ? messages.en[route.directiveKey] : route.directive}
+                    </td>
+                    <td
+                      class="px-4 py-3.5 text-xs leading-relaxed text-[var(--ink-secondary)]"
+                      data-i18n={route.summaryKey}
+                    >
+                      {messages.en[route.summaryKey]}
+                    </td>
+                    <td class="whitespace-nowrap px-4 py-3.5 text-right">
+                      <a
+                        href={route.path}
+                        class="font-mono text-xs font-medium text-[var(--accent)] no-underline hover:text-[var(--accent-hover)] hover:underline"
+                        data-i18n="overview.openLink"
+                      >
+                        {messages.en["overview.openLink"]}
+                      </a>
+                    </td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="build-details">
+        <span data-i18n="overview.metaIndexMode">{messages.en["overview.metaIndexMode"]}</span>
+        <span>
+          <span data-i18n="overview.metaBuilt">{messages.en["overview.metaBuilt"]}</span>{" "}
+          {builtAt}
+        </span>
+        <span data-i18n="overview.metaFramework">{messages.en["overview.metaFramework"]}</span>
+      </div>
+    </section>
+
+    <section class="rounded-sm border border-[var(--border)] bg-[var(--surface)] p-5">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h2
+            class="m-0 text-sm font-semibold text-[var(--ink)]"
+            data-i18n="overview.probeHeading"
+          >
+            {messages.en["overview.probeHeading"]}
+          </h2>
+          <p class="mt-1 mb-0 text-xs text-[var(--ink-secondary)]">
+            <span data-i18n="overview.probeDescBefore">
+              {messages.en["overview.probeDescBefore"]}
+            </span>{" "}
+            <code class="rounded-xs bg-[var(--surface-subtle)] px-1 py-0.5 text-[11px]">
+              GET /api/time
+            </code>{" "}
+            <span data-i18n="overview.probeDescAfter">
+              {messages.en["overview.probeDescAfter"]}
+            </span>
+          </p>
+        </div>
+        <button
+          id="probe-btn"
+          type="button"
+          data-i18n="overview.probeButton"
+          class="inline-flex cursor-pointer items-center justify-center rounded-sm bg-[var(--accent)] px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-[var(--accent-hover)] disabled:opacity-60"
+        >
+          {messages.en["overview.probeButton"]}
+        </button>
+      </div>
+
+      <div id="probe-output" class="hidden mt-4 border-t border-[var(--border)] pt-4">
+        <dl class="m-0 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div>
+            <dt
+              class="text-[11px] uppercase tracking-wider text-[var(--ink-muted)]"
+              data-i18n="overview.probeServerUtc"
+            >
+              {messages.en["overview.probeServerUtc"]}
+            </dt>
+            <dd id="probe-ts" class="m-0 mt-1 font-mono text-xs text-[var(--ink)]" />
+          </div>
+          <div>
+            <dt
+              class="text-[11px] uppercase tracking-wider text-[var(--ink-muted)]"
+              data-i18n="overview.probeRequestId"
+            >
+              {messages.en["overview.probeRequestId"]}
+            </dt>
+            <dd id="probe-id" class="m-0 mt-1 font-mono text-xs text-[var(--ink)]" />
+          </div>
+          <div>
+            <dt
+              class="text-[11px] uppercase tracking-wider text-[var(--ink-muted)]"
+              data-i18n="overview.probeRuntime"
+            >
+              {messages.en["overview.probeRuntime"]}
+            </dt>
+            <dd id="probe-rt" class="m-0 mt-1 font-mono text-xs text-[var(--ink)]" />
+          </div>
+          <div>
+            <dt
+              class="text-[11px] uppercase tracking-wider text-[var(--ink-muted)]"
+              data-i18n="overview.probeRoundTrip"
+            >
+              {messages.en["overview.probeRoundTrip"]}
+            </dt>
+            <dd id="probe-ms" class="m-0 mt-1 font-mono text-xs font-semibold text-[var(--accent)]" />
+          </div>
+        </dl>
+      </div>
+      <p id="probe-err" class="hidden mt-3 mb-0 font-mono text-xs text-red-700" />
+    </section>
+  </div>
+
+  <script>
+    const btn = document.getElementById("probe-btn") as HTMLButtonElement | null;
+    const output = document.getElementById("probe-output");
+    const errEl = document.getElementById("probe-err");
+    const tsEl = document.getElementById("probe-ts");
+    const idEl = document.getElementById("probe-id");
+    const rtEl = document.getElementById("probe-rt");
+    const msEl = document.getElementById("probe-ms");
+
+    let requesting = false;
+    let lastErrorMessage: string | null = null;
+    let lastErrorFallback = false;
+
+    const t = (key: string, vars?: Record<string, string | number>) =>
+      window.__esaI18n?.t(key, vars) ?? key;
+
+    function syncProbeTexts() {
+      if (btn) {
+        btn.textContent = requesting
+          ? t("overview.probeRequesting")
+          : t("overview.probeButton");
+      }
+      if (errEl && !errEl.classList.contains("hidden")) {
+        const detail = lastErrorFallback
+          ? t("overview.probeRequestFailed")
+          : (lastErrorMessage ?? t("overview.probeRequestFailed"));
+        errEl.textContent = t("overview.probeError", { message: detail });
+      }
+    }
+
+    window.__esaI18n?.onChange(syncProbeTexts);
+
+    btn?.addEventListener("click", async () => {
+      if (!btn) return;
+      requesting = true;
+      btn.disabled = true;
+      btn.textContent = t("overview.probeRequesting");
+      errEl?.classList.add("hidden");
+      lastErrorMessage = null;
+      lastErrorFallback = false;
+      const start = performance.now();
+      try {
+        const res = await fetch("/api/time?label=overview-probe", {
+          cache: "no-store",
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (tsEl) tsEl.textContent = data.timestamp;
+        if (idEl) idEl.textContent = data.requestId;
+        if (rtEl) rtEl.textContent = data.runtime;
+        if (msEl) msEl.textContent = `${Math.round(performance.now() - start)} ms`;
+        output?.classList.remove("hidden");
+      } catch (err) {
+        if (errEl) {
+          if (err instanceof Error && err.message) {
+            lastErrorMessage = err.message;
+            lastErrorFallback = false;
+          } else {
+            lastErrorMessage = null;
+            lastErrorFallback = true;
+          }
+          errEl.classList.remove("hidden");
+          syncProbeTexts();
+        }
+      } finally {
+        requesting = false;
+        btn.disabled = false;
+        btn.textContent = t("overview.probeButton");
+      }
+    });
+  </script>
+</Layout>

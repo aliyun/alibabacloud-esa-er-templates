@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" fill="none">
+  <defs>
+    <pattern id="grid" width="72" height="42" patternUnits="userSpaceOnUse">
+      <path d="M0 0L72 42M0 42L72 0M36 0V42" stroke="#7541c5" stroke-width=".6" opacity=".4"/>
+    </pattern>
+    <radialGradient id="haze"><stop offset=".55" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+    <mask id="fade"><rect width="640" height="440" fill="url(#haze)"/></mask>
+    <linearGradient id="left" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#c7a2ff"/><stop offset="1" stop-color="#8050df"/>
+    </linearGradient>
+    <g id="block" stroke="#32126b" stroke-width="2" stroke-linejoin="round">
+      <path d="M144 84L216 42L324 105L432 42L504 84L324 189Z" fill="#fcfaff"/>
+      <path d="M144 84V139L324 244V189Z" fill="url(#left)"/>
+      <path d="M324 189V244L504 139V84Z" fill="#42208e"/>
+    </g>
+  </defs>
+  <rect width="640" height="440" fill="url(#grid)" mask="url(#fade)"/>
+  <path d="M144 45V322M504 45V322M324 63V432" stroke="#8057d4" stroke-dasharray="4 5"/>
+  <use href="#block" y="166"/><use href="#block" y="83"/><use href="#block"/>
+  <circle cx="324" cy="66" r="26" fill="#cff559" stroke="#32126b" stroke-width="2"/>
+  <path d="M96 231h24m-12-12v24m412 62h24m-12-12v24" stroke="#482094" stroke-width="3"/>
+</svg>

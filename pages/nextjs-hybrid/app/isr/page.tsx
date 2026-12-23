@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ElapsedClock } from "../components/ElapsedClock";
 import { T } from "../i18n/LocaleProvider";
+import { IsrHeadersInspector } from "./IsrHeadersInspector";
 
 export const revalidate = 10;
 
@@ -31,7 +32,11 @@ export default function IsrPage() {
         </p>
       </header>
 
-      <section className="grid gap-4 sm:grid-cols-3">
+      <section
+        className="grid gap-4 sm:grid-cols-3"
+        data-isr-generated-at={generatedAt}
+        data-isr-generation-id={generationId}
+      >
         <div className="rounded-sm border border-[var(--border)] bg-[var(--surface)] p-4">
           <div className="text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
             <T k="isr.card.cachedSnapshot" />
@@ -59,6 +64,8 @@ export default function IsrPage() {
       </section>
 
       <ElapsedClock generatedAt={generatedAt} revalidateSeconds={10} />
+
+      <IsrHeadersInspector />
 
       <section className="rounded-sm border border-[var(--border)] bg-[var(--surface)] p-5">
         <h2 className="text-xs font-semibold uppercase tracking-wider text-[var(--ink-muted)]">

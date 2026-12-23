@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" fill="none">
+  <defs>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2=".7">
+      <stop stop-color="#ff802a"/><stop offset=".55" stop-color="#ff4200"/><stop offset="1" stop-color="#ed3102"/>
+    </linearGradient>
+    <pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1" fill="#ef652e"/></pattern>
+    <path id="link" d="M0 0H-66A59 59 0 0 1-66-118H67A59 59 0 0 1 121-36"/>
+  </defs>
+  <circle cx="340" cy="221" r="210" fill="url(#dots)" opacity=".52"/>
+  <circle cx="340" cy="221" r="175" fill="#fff2df" stroke="#ffb688"/>
+  <g transform="rotate(-34 338 220)" stroke-linecap="round">
+    <path d="M15 221H650M48 121H621M48 321H620" stroke="#ff9b66" stroke-dasharray="7 6"/>
+    <g transform="translate(336 239)" stroke="#942600" stroke-width="83"><use href="#link"/><use href="#link" transform="rotate(180)"/></g>
+    <g transform="translate(340 220)" stroke="url(#orange)" stroke-width="82"><use href="#link"/><use href="#link" transform="rotate(180)"/></g>
+    <g transform="translate(340 220)" stroke="#fff9eb" stroke-width="18"><use href="#link"/><use href="#link" transform="rotate(180)"/></g>
+  </g>
+  <g fill="#ff4a0b"><path d="M110 63v70m-35-35h70m-60-25 50 50m-50 0 50-50" stroke="#ff4a0b" stroke-width="9"/><circle cx="560" cy="294" r="13"/><circle cx="118" cy="338" r="7"/></g>
+</svg>

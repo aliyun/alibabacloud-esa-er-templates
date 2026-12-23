@@ -1,0 +1,317 @@
+---
+import { messages } from "../i18n/messages";
+---
+
+<section id="isr-inspector" data-document-accept={Astro.request.headers.get("accept") ?? ""} class="rounded-sm border border-[var(--border)] bg-[var(--surface)]">
+  <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] px-5 py-3.5">
+    <div>
+      <h2
+        class="m-0 text-xs font-semibold uppercase tracking-wider text-[var(--ink-muted)]"
+        data-i18n="isr.inspectorHeading"
+      >
+        {messages.en["isr.inspectorHeading"]}
+      </h2>
+      <p
+        class="mt-1 mb-0 text-xs text-[var(--ink-secondary)]"
+        data-i18n="isr.inspectorSubtitle"
+      >
+        {messages.en["isr.inspectorSubtitle"]}
+      </p>
+    </div>
+    <div class="flex items-center gap-2">
+      <button
+        id="isr-probe-btn"
+        type="button"
+        data-i18n="isr.inspectorProbeButton"
+        class="inline-flex cursor-pointer items-center justify-center rounded-sm bg-[var(--accent)] px-3 py-1.5 font-mono text-xs font-medium text-white transition-colors hover:bg-[var(--accent-hover)] disabled:opacity-60"
+      >
+        {messages.en["isr.inspectorProbeButton"]}
+      </button>
+      <button
+        id="isr-probe-clear"
+        type="button"
+        data-i18n="isr.inspectorClear"
+        class="hidden cursor-pointer rounded-sm border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5 font-mono text-xs text-[var(--ink-muted)] hover:border-[var(--ink)] hover:text-[var(--ink)]"
+      >
+        {messages.en["isr.inspectorClear"]}
+      </button>
+    </div>
+  </div>
+
+  <div
+    id="isr-probe-error"
+    class="hidden border-b border-red-200 bg-red-50 px-5 py-2.5 font-mono text-xs text-red-700"
+  />
+
+  <div id="isr-probe-latest" class="hidden divide-y divide-[var(--border)]">
+    <div
+      id="isr-probe-meta"
+      class="flex flex-wrap items-center gap-x-5 gap-y-1.5 bg-[var(--surface-subtle)] px-5 py-2.5 font-mono text-xs text-[var(--ink-secondary)]"
+    />
+    <div id="isr-probe-rows" class="divide-y divide-[var(--border)]" />
+  </div>
+
+  <div id="isr-probe-history-wrap" class="hidden border-t border-[var(--border)] px-5 py-3.5">
+    <div
+      id="isr-probe-history-title"
+      class="mb-2 text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]"
+    />
+    <div class="overflow-x-auto">
+      <table class="w-full border-collapse text-left font-mono text-[11px]">
+        <thead>
+          <tr class="border-b border-[var(--border)] text-[var(--ink-muted)]">
+            <th class="py-1.5 pr-3">#</th>
+            <th class="py-1.5 pr-3">UTC</th>
+            <th class="py-1.5 pr-3">Snapshot</th>
+            <th class="py-1.5 pr-3">Cache (L1 / L2)</th>
+            <th class="py-1.5 pr-3">Age</th>
+            <th class="py-1.5 pr-3">CDN-Cache-Control</th>
+            <th class="py-1.5 text-right">RTT</th>
+          </tr>
+        </thead>
+        <tbody
+          id="isr-probe-history-body"
+          class="divide-y divide-[var(--border)] text-[var(--ink-secondary)]"
+        />
+      </table>
+    </div>
+  </div>
+</section>
+
+<script>
+  const PRIMARY_CACHE_HEADERS = [
+    "x-esa-cache",
+    "x-site-cache-status",
+    "age",
+    "cache-control",
+    "cdn-cache-control",
+    "cache-tag",
+    "etag",
+    "vary",
+    "date",
+    "server-timing",
+  ];
+  const EXTRA_HEADER_PATTERN =
+    /^(?:x-esa-|x-site-cache|x-swift-|ali-swift-|x-astro-|x-cache|last-modified$|expires$|pragma$)/i;
+
+  interface ProbeRecord {
+    id: number;
+    probedAt: string;
+    status: number;
+    latencyMs: number;
+    generationId: string | null;
+    generatedAt: string | null;
+    headers: Array<{ name: string; value: string | null }>;
+    esaCache: string | null;
+    age: string | null;
+    cdnCacheControl: string | null;
+  }
+
+  const probeBtn = document.getElementById("isr-probe-btn") as HTMLButtonElement | null;
+  const clearBtn = document.getElementById("isr-probe-clear") as HTMLButtonElement | null;
+  const errBox = document.getElementById("isr-probe-error");
+  const latestWrap = document.getElementById("isr-probe-latest");
+  const metaEl = document.getElementById("isr-probe-meta");
+  const rowsEl = document.getElementById("isr-probe-rows");
+  const historyWrap = document.getElementById("isr-probe-history-wrap");
+  const historyTitle = document.getElementById("isr-probe-history-title");
+  const historyBody = document.getElementById("isr-probe-history-body");
+
+  const t = (key: string, vars?: Record<string, string | number>) =>
+    window.__esaI18n?.t(key, vars) ?? key;
+
+  let probing = false;
+  let seq = 0;
+  let records: ProbeRecord[] = [];
+
+  function escapeHtml(text: string): string {
+    return text
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;");
+  }
+
+  function collectCacheHeaders(headers: Headers) {
+    const seen = new Set(PRIMARY_CACHE_HEADERS);
+    const list = PRIMARY_CACHE_HEADERS.map((name) => ({
+      name,
+      value: headers.get(name),
+    }));
+    const extras: Array<{ name: string; value: string | null }> = [];
+    headers.forEach((value, name) => {
+      const lower = name.toLowerCase();
+      if (!seen.has(lower) && EXTRA_HEADER_PATTERN.test(lower)) {
+        seen.add(lower);
+        extras.push({ name: lower, value });
+      }
+    });
+    extras.sort((a, b) => a.name.localeCompare(b.name));
+    return [...list, ...extras];
+  }
+
+  function renderInspector() {
+    if (probeBtn) {
+      probeBtn.disabled = probing;
+      probeBtn.textContent = probing
+        ? t("isr.inspectorProbing")
+        : t("isr.inspectorProbeButton");
+    }
+    clearBtn?.classList.toggle("hidden", records.length === 0);
+
+    const latest = records[0];
+    if (!latest) {
+      latestWrap?.classList.add("hidden");
+      historyWrap?.classList.add("hidden");
+      return;
+    }
+
+    latestWrap?.classList.remove("hidden");
+    if (metaEl) {
+      const parts = [
+        `<span><strong class="text-[var(--ink)]">#${latest.id}</strong> · HTTP ${latest.status}</span>`,
+        `<span>${latest.latencyMs} ms</span>`,
+      ];
+      if (latest.generationId) {
+        parts.push(
+          `<span>${escapeHtml(t("isr.inspectorSnapshotId"))}: <strong class="text-[var(--accent)]">${escapeHtml(latest.generationId)}</strong></span>`
+        );
+      }
+      if (latest.generatedAt) {
+        parts.push(`<span>${escapeHtml(latest.generatedAt)}</span>`);
+      }
+      metaEl.innerHTML = parts.join("");
+    }
+
+    if (rowsEl) {
+      const notPresent = t("isr.inspectorNotPresent");
+      rowsEl.innerHTML = latest.headers
+        .map(
+          (row) =>
+            `<div class="grid gap-1 px-5 py-2.5 sm:grid-cols-12 sm:gap-4">` +
+            `<div class="font-mono text-xs font-medium text-[var(--ink-muted)] sm:col-span-3">${escapeHtml(row.name)}</div>` +
+            `<div class="break-all font-mono text-xs sm:col-span-9 ${row.value !== null ? "text-[var(--ink)]" : "text-[var(--ink-muted)]/70"}">${escapeHtml(row.value ?? notPresent)}</div>` +
+            `</div>`
+        )
+        .join("");
+    }
+
+    historyWrap?.classList.remove("hidden");
+    if (historyTitle) {
+      historyTitle.textContent = t("isr.inspectorHistoryHeading", {
+        count: records.length,
+      });
+    }
+    if (historyBody) {
+      historyBody.innerHTML = records
+        .map(
+          (rec) =>
+            `<tr>` +
+            `<td class="py-1.5 pr-3 font-semibold text-[var(--ink)]">#${rec.id}</td>` +
+            `<td class="whitespace-nowrap py-1.5 pr-3">${escapeHtml(rec.probedAt.slice(11, 23))}</td>` +
+            `<td class="whitespace-nowrap py-1.5 pr-3 font-semibold text-[var(--accent)]">${escapeHtml(rec.generationId ?? "--")}</td>` +
+            `<td class="whitespace-nowrap py-1.5 pr-3">${escapeHtml(rec.esaCache ?? "--")}</td>` +
+            `<td class="whitespace-nowrap py-1.5 pr-3">${escapeHtml(rec.age ?? "--")}</td>` +
+            `<td class="max-w-xs truncate py-1.5 pr-3">${escapeHtml(rec.cdnCacheControl ?? "--")}</td>` +
+            `<td class="whitespace-nowrap py-1.5 text-right">${rec.latencyMs} ms</td>` +
+            `</tr>`
+        )
+        .join("");
+    }
+  }
+
+  async function runProbe() {
+    probing = true;
+    errBox?.classList.add("hidden");
+    renderInspector();
+    const start = performance.now();
+    try {
+      const target = window.location.pathname + window.location.search;
+      const accept = document.getElementById("isr-inspector")?.dataset.documentAccept;
+      const res = await fetch(target, {
+        method: "GET",
+        cache: "no-store",
+        credentials: "same-origin",
+        headers: { Accept: accept || "text/html" },
+      });
+      const sampledAt = performance.now();
+      const html = await res.text();
+      const latencyMs = Math.round(performance.now() - start);
+      const headers = collectCacheHeaders(res.headers);
+      const generationId =
+        html.match(/data-isr-generation-id="([^"]+)"/)?.[1] ?? null;
+      const generatedAt =
+        html.match(/data-isr-generated-at="([^"]+)"/)?.[1] ?? null;
+      const rawAge = res.headers.get("age");
+      const parsedAge =
+        rawAge !== null && /^\d+$/.test(rawAge.trim())
+          ? Number.parseInt(rawAge.trim(), 10)
+          : null;
+      const cacheStatus =
+        [res.headers.get("x-site-cache-status"), res.headers.get("x-esa-cache")]
+          .filter(Boolean)
+          .join(" / ") || null;
+
+      const probeResult = {
+        path: window.location.pathname,
+        age: parsedAge,
+        sampledAt,
+        generationId,
+        generatedAt,
+        cacheStatus,
+      };
+      (
+        window as Window & { __esaLastIsrProbeResult?: typeof probeResult }
+      ).__esaLastIsrProbeResult = probeResult;
+      window.dispatchEvent(
+        new CustomEvent("esa-isr-probe-result", { detail: probeResult })
+      );
+
+      seq += 1;
+      const record: ProbeRecord = {
+        id: seq,
+        probedAt: new Date().toISOString(),
+        status: res.status,
+        latencyMs,
+        generationId,
+        generatedAt,
+        headers,
+        esaCache: cacheStatus,
+        age: rawAge,
+        cdnCacheControl: res.headers.get("cdn-cache-control"),
+      };
+
+      const headerMap = Object.fromEntries(
+        headers.filter((h) => h.value !== null).map((h) => [h.name, h.value])
+      );
+      console.log(`[ESA ISR #${record.id}] GET ${target}`, {
+        status: record.status,
+        latencyMs: record.latencyMs,
+        generationId: record.generationId,
+        generatedAt: record.generatedAt,
+        headers: headerMap,
+      });
+
+      records = [record, ...records].slice(0, 10);
+    } catch (err) {
+      if (errBox) {
+        errBox.textContent =
+          err instanceof Error ? err.message : t("isr.inspectorError");
+        errBox.classList.remove("hidden");
+      }
+    } finally {
+      probing = false;
+      renderInspector();
+    }
+  }
+
+  probeBtn?.addEventListener("click", () => void runProbe());
+  window.addEventListener("esa-isr-probe", () => void runProbe());
+  clearBtn?.addEventListener("click", () => {
+    seq = 0;
+    records = [];
+    renderInspector();
+  });
+  window.__esaI18n?.onChange(renderInspector);
+  void runProbe();
+</script>

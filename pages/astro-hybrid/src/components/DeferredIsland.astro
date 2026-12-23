@@ -1,0 +1,82 @@
+---
+import { messages } from "../i18n/messages";
+
+export const prerender = false;
+
+interface Props {
+  delayMs?: number;
+}
+
+const { delayMs = 1600 } = Astro.props;
+
+await new Promise((resolve) => setTimeout(resolve, delayMs));
+const islandRenderedAt = new Date().toISOString();
+const islandId = crypto.randomUUID().slice(0, 8);
+const visits = (await Astro.session?.get("visits")) ?? 0;
+---
+
+<div class="rounded-sm border border-[var(--accent-border)] bg-[var(--accent-soft)]/50 p-5">
+  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--accent-border)] pb-3">
+    <div class="flex items-center gap-2.5">
+      <span
+        class="font-mono text-xs font-semibold text-[var(--accent)]"
+        data-i18n="streaming.stage3.number"
+      >
+        {messages.en["streaming.stage3.number"]}
+      </span>
+      <h2
+        class="m-0 text-sm font-semibold text-[var(--ink)]"
+        data-i18n="streaming.stage3.title"
+      >
+        {messages.en["streaming.stage3.title"]}
+      </h2>
+    </div>
+    <span class="font-mono text-xs text-[var(--accent)]">
+      {islandRenderedAt}
+    </span>
+  </div>
+
+  <dl class="mt-4 grid gap-3 sm:grid-cols-3">
+    <div>
+      <dt
+        class="text-[11px] uppercase tracking-wider text-[var(--ink-muted)]"
+        data-i18n="streaming.islandRenderId"
+      >
+        {messages.en["streaming.islandRenderId"]}
+      </dt>
+      <dd class="m-0 mt-1 font-mono text-xs font-medium text-[var(--ink)]">
+        {islandId}
+      </dd>
+    </div>
+    <div>
+      <dt
+        class="text-[11px] uppercase tracking-wider text-[var(--ink-muted)]"
+        data-i18n="streaming.islandDelay"
+      >
+        {messages.en["streaming.islandDelay"]}
+      </dt>
+      <dd
+        class="m-0 mt-1 font-mono text-xs font-medium text-[var(--ink)]"
+        data-i18n="streaming.islandDelayValue"
+        data-i18n-vars={JSON.stringify({ delayMs })}
+      >
+        {delayMs} ms (out-of-band fetch)
+      </dd>
+    </div>
+    <div>
+      <dt
+        class="text-[11px] uppercase tracking-wider text-[var(--ink-muted)]"
+        data-i18n="streaming.islandVisits"
+      >
+        {messages.en["streaming.islandVisits"]}
+      </dt>
+      <dd
+        class="m-0 mt-1 font-mono text-xs font-medium text-[var(--ink)]"
+        data-i18n="streaming.islandVisitsValue"
+        data-i18n-vars={JSON.stringify({ visits })}
+      >
+        {visits} recorded on /session
+      </dd>
+    </div>
+  </dl>
+</div>

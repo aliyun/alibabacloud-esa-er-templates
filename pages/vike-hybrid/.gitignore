@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.esa/
+.pcg/
+.DS_Store

@@ -1,0 +1,59 @@
+---
+import { messages, type MessageKey } from "../i18n/messages";
+
+interface Props {
+  stageKey: MessageKey;
+  titleKey: MessageKey;
+  delayMs: number;
+  shellStartMs: number;
+  rows: Array<{ labelKey: MessageKey; valueKey?: MessageKey; value?: string }>;
+}
+
+const { stageKey, titleKey, delayMs, shellStartMs, rows } = Astro.props;
+
+await new Promise((resolve) => setTimeout(resolve, delayMs));
+const completedAt = Date.now();
+const elapsed = completedAt - shellStartMs;
+---
+
+<div class="rounded-sm border border-[var(--border)] bg-[var(--surface)] p-5">
+  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
+    <div class="flex items-center gap-2.5">
+      <span class="font-mono text-xs font-semibold text-emerald-700" data-stage={stageKey.split(".")[1].slice(-1)} data-i18n={stageKey}>
+        {messages.en[stageKey]}
+      </span>
+      <h2 class="m-0 text-sm font-semibold text-[var(--ink)]" data-i18n={titleKey}>
+        {messages.en[titleKey]}
+      </h2>
+    </div>
+    <div class="flex items-center gap-3 font-mono text-xs">
+      <span class="text-[var(--ink-muted)]">
+        {new Date(completedAt).toISOString()}
+      </span>
+      <span class="rounded-xs border border-emerald-200 bg-emerald-50 px-2 py-0.5 font-medium text-emerald-800">
+        +{elapsed} ms
+      </span>
+    </div>
+  </div>
+
+  <dl class="mt-4 grid gap-3 sm:grid-cols-3">
+    {
+      rows.map((row) => (
+        <div>
+          <dt
+            class="text-[11px] uppercase tracking-wider text-[var(--ink-muted)]"
+            data-i18n={row.labelKey}
+          >
+            {messages.en[row.labelKey]}
+          </dt>
+          <dd
+            class="m-0 mt-1 font-mono text-xs font-medium text-[var(--ink)]"
+            data-i18n={row.valueKey}
+          >
+            {row.valueKey ? messages.en[row.valueKey] : row.value}
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+</div>

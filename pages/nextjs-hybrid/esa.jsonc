@@ -1,5 +1,4 @@
 {
   "name": "nextjs-hybrid",
-  "installCommand": "npm ci",
-  "buildCommand": "npm run build"
+  "installCommand": "npm ci"
 }

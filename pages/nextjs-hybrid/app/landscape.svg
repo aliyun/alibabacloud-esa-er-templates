@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" fill="none">
+  <defs>
+    <radialGradient id="sphere" cx=".28" cy=".12" r=".9">
+      <stop stop-color="#4b4b4c"/><stop offset=".5" stop-color="#131313"/><stop offset="1"/>
+    </radialGradient>
+    <linearGradient id="ink" x2="0" y2="1">
+      <stop offset=".45" stop-color="white"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <path id="wave" d="M-25 295 Q90 205 210 275 T449 271 T695 241"/>
+    <g id="band" stroke="#191919" stroke-width=".85">
+      <use href="#wave"/><use href="#wave" y="5"/><use href="#wave" y="10"/><use href="#wave" y="15"/>
+    </g>
+    <path id="cross" d="M-9 0H9M0-9V9" stroke="#272727" stroke-width="1.5"/>
+  </defs>
+  <g transform="rotate(-8 320 260)">
+    <use href="#band"/><use href="#band" y="20"/><use href="#band" y="40"/>
+    <use href="#band" y="60"/><use href="#band" y="80"/><use href="#band" y="100"/>
+  </g>
+  <circle cx="321" cy="212" r="158" fill="url(#sphere)"/>
+  <path d="M252 284V144H273L418 346H393L272 178V284Z M363 144H384V251L363 222Z" fill="url(#ink)"/>
+  <use href="#cross" x="77" y="92"/><use href="#cross" x="541" y="353"/>
+  <use href="#cross" x="541" y="92"/>
+</svg>

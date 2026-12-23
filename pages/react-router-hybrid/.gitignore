@@ -1,0 +1,9 @@
+node_modules/
+.react-router/
+build/
+.esa/
+.pcg/
+.env
+.env.*
+!.env.example
+.DS_Store

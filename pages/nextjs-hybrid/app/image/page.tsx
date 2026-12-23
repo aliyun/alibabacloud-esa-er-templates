@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import staticArchitecture from "../assets/static-architecture.png";
 import { T } from "../i18n/LocaleProvider";
+import Image from "next/image";
+import { ImageComparisonLab } from "./ImageComparisonLab";
 import { ImageTelemetry } from "./ImageTelemetry";
 
 export const metadata: Metadata = {
@@ -43,8 +44,8 @@ export default function ImageOptimizationPage() {
         </p>
       </header>
 
-      <section className="grid gap-6 lg:grid-cols-3">
-        <article className="flex flex-col rounded-sm border border-[var(--border)] bg-[var(--surface)] p-4">
+      <section className="space-y-6">
+        <article className="rounded-sm border border-[var(--border)] bg-[var(--surface)] p-4">
           <div className="flex items-center justify-between gap-2">
             <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
               <T k="image.card1.title" />
@@ -60,24 +61,20 @@ export default function ImageOptimizationPage() {
             <code className="font-mono">/_next/image</code>
             <T k="image.card1.desc3" />
           </p>
-          <div className="mt-3 overflow-hidden rounded-xs border border-[var(--border)] bg-[var(--bg)] aspect-[16/10] flex items-center justify-center">
+          <div className="mt-3 overflow-x-auto rounded-xs border border-[var(--border)] bg-[var(--bg)] p-2">
             <Image
               id="img-remote"
               src={REMOTE_IMAGE_URL}
               alt="Remote PNG image optimized by Next.js"
-              width={502}
-              height={493}
+              width={640}
+              height={629}
               quality={75}
-              sizes="(max-width: 1024px) 100vw, 320px"
-              className="h-full w-full object-cover"
             />
           </div>
-          <div className="mt-auto">
-            <ImageTelemetry targetId="img-remote" />
-          </div>
+          <ImageTelemetry targetId="img-remote" />
         </article>
 
-        <article className="flex flex-col rounded-sm border border-[var(--border)] bg-[var(--surface)] p-4">
+        <article className="rounded-sm border border-[var(--border)] bg-[var(--surface)] p-4">
           <div className="flex items-center justify-between gap-2">
             <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
               <T k="image.card2.title" />
@@ -91,23 +88,21 @@ export default function ImageOptimizationPage() {
             <code className="font-mono">app/assets/static-architecture.png</code>
             <T k="image.card2.desc2" />
           </p>
-          <div className="mt-3 overflow-hidden rounded-xs border border-[var(--border)] bg-[var(--bg)] aspect-[16/10]">
+          <div className="mt-3 overflow-x-auto rounded-xs border border-[var(--border)] bg-[var(--bg)] p-2">
             <Image
               id="img-static"
               src={staticArchitecture}
               alt="Statically imported architectural study optimized by Next.js"
               placeholder="blur"
+              width={640}
+              height={400}
               quality={75}
-              sizes="(max-width: 1024px) 100vw, 320px"
-              className="h-full w-full object-cover"
             />
           </div>
-          <div className="mt-auto">
-            <ImageTelemetry targetId="img-static" />
-          </div>
+          <ImageTelemetry targetId="img-static" />
         </article>
 
-        <article className="flex flex-col rounded-sm border border-[var(--border)] bg-[var(--surface)] p-4">
+        <article className="rounded-sm border border-[var(--border)] bg-[var(--surface)] p-4">
           <div className="flex items-center justify-between gap-2">
             <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
               <T k="image.card3.title" />
@@ -121,7 +116,7 @@ export default function ImageOptimizationPage() {
             <code className="font-mono">/images/public-horizon.png</code>
             <T k="image.card3.desc2" />
           </p>
-          <div className="mt-3 overflow-hidden rounded-xs border border-[var(--border)] bg-[var(--bg)] aspect-[16/10]">
+          <div className="mt-3 overflow-x-auto rounded-xs border border-[var(--border)] bg-[var(--bg)] p-2">
             <Image
               id="img-relative"
               src="/images/public-horizon.png"
@@ -129,15 +124,13 @@ export default function ImageOptimizationPage() {
               width={640}
               height={400}
               quality={75}
-              sizes="(max-width: 1024px) 100vw, 320px"
-              className="h-full w-full object-cover"
             />
           </div>
-          <div className="mt-auto">
-            <ImageTelemetry targetId="img-relative" />
-          </div>
+          <ImageTelemetry targetId="img-relative" />
         </article>
       </section>
+
+      <ImageComparisonLab />
 
       <section className="rounded-sm border border-[var(--border)] bg-[var(--surface)] p-5">
         <h2 className="text-xs font-semibold uppercase tracking-wider text-[var(--ink-muted)]">

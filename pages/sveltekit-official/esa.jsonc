@@ -1,0 +1,4 @@
+{
+  "name": "sveltekit-official",
+  "installCommand": "npm ci"
+}

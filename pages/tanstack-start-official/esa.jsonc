@@ -1,0 +1,5 @@
+{
+  "name": "tanstack-start-official",
+  "installCommand": "pnpm install --frozen-lockfile",
+  "buildCommand": "pnpm run build"
+}

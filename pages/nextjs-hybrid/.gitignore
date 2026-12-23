@@ -2,6 +2,9 @@
 /.pnp
 .pnp.*
 /.next/
+/.open-next/
+/.esa/
+/.pcg/
 /out/
 /build
 .DS_Store

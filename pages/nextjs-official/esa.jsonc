@@ -1,0 +1,4 @@
+{
+  "name": "nextjs-official",
+  "installCommand": "npm ci"
+}

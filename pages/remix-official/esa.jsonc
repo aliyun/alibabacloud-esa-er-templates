@@ -1,0 +1,6 @@
+{
+  "name": "remix-official",
+  "framework": "remix",
+  "installCommand": "yarn install --frozen-lockfile",
+  "buildCommand": "yarn run build"
+}

@@ -12,18 +12,20 @@ export const en = {
   "nav.streaming": "Streaming",
   "nav.image": "Image",
   "nav.api": "API",
-  "nav.actions": "Server Actions",
+  "nav.actions": "Actions",
 
   // Footer
   "footer.title": "ESA Next.js Hybrid Rendering Template · Alibaba Cloud ESA Pages",
   "footer.stack": "App Router · React 19 · Next.js 16",
 
   // Overview Page (/)
-  "home.kicker.platform": "ALIBABA CLOUD ESA PAGES",
-  "home.kicker.reference": "HYBRID RENDERING REFERENCE",
-  "home.title": "ESA Next.js Hybrid Rendering Template",
+  "home.kicker.platform": "ESA Pages",
+  "home.kicker.reference": "Hybrid rendering",
+  "hero.routes": "Explore routes",
+  "hero.ssr": "Try SSR",
+  "home.title": "Next.js",
   "home.description":
-    "A minimal verification workbench built with Next.js 16 App Router and React 19. Each route isolates one rendering strategy so you can inspect timestamps, cache windows, HTTP streaming, API Route Handlers, and Server Actions independently.",
+    "Compare static pages, streaming responses and Server Actions in the App Router.",
   "home.meta.indexMode": "Index Mode: Static (SSG)",
   "home.meta.builtUtc": "Built UTC: {builtAt}",
   "home.meta.framework": "Framework: Next.js 16.4 / React 19",
@@ -121,6 +123,16 @@ export const en = {
     "Revalidation follows time-based TTL policy only. In local ",
   "isr.verify.noteMid": ", Next.js renders every request fresh by design; run ",
   "isr.verify.noteSuffix": " to test full cache behavior locally.",
+  "isr.inspector.heading": "Live Cache Response Headers",
+  "isr.inspector.subtitle":
+    "Fetches GET /isr (same-origin, bypassing browser cache) and prints cache-related HTTP response headers here and to the browser console.",
+  "isr.inspector.probeButton": "Fetch /isr Headers",
+  "isr.inspector.probing": "Probing...",
+  "isr.inspector.clear": "Clear",
+  "isr.inspector.notPresent": "(not present)",
+  "isr.inspector.snapshotId": "Snapshot",
+  "isr.inspector.historyHeading": "Recent Probe Log ({count})",
+  "isr.inspector.error": "Failed to inspect response headers",
 
   // SSR Page
   "ssr.badge": "SSR",
@@ -188,8 +200,27 @@ export const en = {
   "image.matrix.row3.notes": "Served from public/ and transcoded on demand",
   "image.telemetry.waiting": "Waiting for image load...",
   "image.telemetry.loading": "Loading...",
+  "image.telemetry.original": "Original",
   "image.telemetry.decoded": "Decoded",
+  "image.telemetry.rendered": "Rendered (CSS)",
+  "image.telemetry.size": "Format / Size",
   "image.telemetry.resolvedUrl": "Resolved URL",
+  "image.resize.eyebrow": "SAME-IMAGE RESIZE COMPARISON",
+  "image.resize.heading": "Resize Effect (64px → 256px → 640px)",
+  "image.resize.desc":
+    "Compare three display widths at quality 75. The browser selects a source from srcSet based on screen density.",
+  "image.resize.tier1": "Small · 64 × 40",
+  "image.resize.tier2": "Medium · 256 × 160",
+  "image.resize.tier3": "Large · 640 × 400",
+  "image.quality.eyebrow": "SAME-IMAGE QUALITY COMPARISON",
+  "image.quality.heading": "Quality Effect (q=5 vs q=50 vs q=95)",
+  "image.quality.desc":
+    "Compare three quality settings from images.qualities in next.config.ts at the same display size of 256 × 160.",
+  "image.quality.zoomOff": "1× Normal",
+  "image.quality.zoomOn": "2.5× Detail Zoom",
+  "image.quality.tierLow": "Low · quality=5",
+  "image.quality.tierMid": "Balanced · quality=50",
+  "image.quality.tierHigh": "High · quality=95",
 
   // API Demo Page & Workbench
   "api.badge": "API Route Handlers",
@@ -261,11 +292,13 @@ export const zh: Record<MessageKey, string> = {
   "footer.stack": "App Router · React 19 · Next.js 16",
 
   // Overview Page (/)
-  "home.kicker.platform": "阿里云 ESA PAGES",
-  "home.kicker.reference": "混合渲染参考模板",
-  "home.title": "ESA Next.js 混合渲染模板",
+  "home.kicker.platform": "ESA Pages",
+  "home.kicker.reference": "混合渲染",
+  "hero.routes": "浏览路由",
+  "hero.ssr": "体验 SSR",
+  "home.title": "Next.js",
   "home.description":
-    "基于 Next.js 16 App Router 与 React 19 构建的极简验证工作台。每个路由独立隔离一种渲染策略，方便逐项检查时间戳、缓存窗口、HTTP 流式传输、API 路由处理器与 Server Actions。",
+    "在 App Router 中对比静态页面、流式响应与 Server Actions。",
   "home.meta.indexMode": "首页模式：静态生成 (SSG)",
   "home.meta.builtUtc": "构建时间 (UTC)：{builtAt}",
   "home.meta.framework": "框架：Next.js 16.4 / React 19",
@@ -361,6 +394,16 @@ export const zh: Record<MessageKey, string> = {
   "isr.verify.notePrefix": "再验证仅遵循基于时间的 TTL 策略。在本地运行 ",
   "isr.verify.noteMid": " 时，Next.js 默认每次请求实时渲染；请运行 ",
   "isr.verify.noteSuffix": " 以在本地验证完整缓存行为。",
+  "isr.inspector.heading": "实时缓存响应头调试",
+  "isr.inspector.subtitle":
+    "发起同源 GET /isr 请求（绕过浏览器本地缓存），在下方及浏览器 Console 中打印每次请求的缓存相关响应头。",
+  "isr.inspector.probeButton": "探测 /isr 响应头",
+  "isr.inspector.probing": "探测中...",
+  "isr.inspector.clear": "清空",
+  "isr.inspector.notPresent": "（未返回）",
+  "isr.inspector.snapshotId": "快照 ID",
+  "isr.inspector.historyHeading": "最近请求记录（{count}）",
+  "isr.inspector.error": "获取响应头失败",
 
   // SSR Page
   "ssr.badge": "SSR",
@@ -425,8 +468,27 @@ export const zh: Record<MessageKey, string> = {
   "image.matrix.row3.notes": "从 public/ 目录提供并按需转码优化",
   "image.telemetry.waiting": "等待图片加载...",
   "image.telemetry.loading": "加载中...",
+  "image.telemetry.original": "原图尺寸",
   "image.telemetry.decoded": "解码尺寸",
+  "image.telemetry.rendered": "渲染尺寸 (CSS)",
+  "image.telemetry.size": "格式 / 体积",
   "image.telemetry.resolvedUrl": "实际请求地址",
+  "image.resize.eyebrow": "同图缩放效果对比",
+  "image.resize.heading": "缩放对比（64px → 256px → 640px）",
+  "image.resize.desc":
+    "固定 quality=75，对比三种显示宽度。浏览器会根据屏幕像素密度从 srcSet 选择图片。",
+  "image.resize.tier1": "小图 · 64 × 40",
+  "image.resize.tier2": "中图 · 256 × 160",
+  "image.resize.tier3": "大图 · 640 × 400",
+  "image.quality.eyebrow": "同图质量压缩对比",
+  "image.quality.heading": "质量对比（q=5 vs q=50 vs q=95）",
+  "image.quality.desc":
+    "以 256 × 160 的显示尺寸，对比 next.config.ts 中 images.qualities 配置的三档压缩质量。",
+  "image.quality.zoomOff": "1× 正常视图",
+  "image.quality.zoomOn": "2.5× 细节放大",
+  "image.quality.tierLow": "低质量 · quality=5",
+  "image.quality.tierMid": "均衡 · quality=50",
+  "image.quality.tierHigh": "高质量 · quality=95",
 
   // API Demo Page & Workbench
   "api.badge": "API 路由处理器",

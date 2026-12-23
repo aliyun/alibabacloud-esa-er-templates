@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" fill="none">
+  <defs>
+    <linearGradient id="pane" x1="0" y1="0" x2=".9" y2=".8">
+      <stop stop-color="#ebffff"/><stop offset=".23" stop-color="#79e5ff"/><stop offset=".78" stop-color="#2875fb"/><stop offset="1" stop-color="#91caff"/>
+    </linearGradient>
+    <linearGradient id="rim"><stop stop-color="#1d8aff"/><stop offset=".5" stop-color="#76ffff"/><stop offset=".51" stop-color="#1676fc"/><stop offset="1" stop-color="#1537a3"/></linearGradient>
+    <g id="layer" stroke="#bfffff" stroke-width="1.3" stroke-linejoin="round">
+      <path d="M124 135V154L318 252L512 154V135" fill="url(#rim)"/>
+      <path d="M124 135L318 37L512 135L318 233Z" fill="url(#pane)" fill-opacity=".85"/>
+      <path d="M149 135L318 50L487 135L318 220Z" stroke-opacity=".5"/>
+    </g>
+  </defs>
+  <g stroke="#66cbff" stroke-dasharray="4 5" opacity=".68">
+    <path d="M124 51V365M512 51V365M318 26V430M31 182L459 398M604 182L173 399M23 270L490 34M616 270L151 35"/>
+  </g>
+  <use href="#layer" y="146" opacity=".58"/><use href="#layer" y="73" opacity=".85"/><use href="#layer"/>
+  <path d="M242 130Q293 70 398 123L362 142Q314 122 242 130M241 144Q332 134 396 144Q334 194 241 144Z" fill="#f4fcff"/>
+  <g fill="#b3f5ff"><circle cx="124" cy="68" r="5"/><circle cx="512" cy="318" r="6"/><circle cx="512" cy="67" r="4"/></g>
+</svg>

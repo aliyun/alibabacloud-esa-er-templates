@@ -1,0 +1,10 @@
+dist/
+.astro/
+.esa/
+.pcg/
+node_modules/
+npm-debug.log*
+.env
+.env.*
+!.env.example
+.DS_Store

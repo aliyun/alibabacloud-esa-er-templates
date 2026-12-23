@@ -22,44 +22,20 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--bg)]/95 backdrop-blur-xs">
-      <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-4 px-5 sm:px-8">
-        <div className="flex items-center gap-3 min-w-0">
-          <Link
-            href="/"
-            className="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-[var(--ink)] no-underline"
-          >
-            <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-sm bg-[var(--ink)] font-mono text-[11px] font-bold text-white">
-              ESA
+      <div className="mx-auto max-w-5xl px-5 sm:px-8">
+        <div className="flex h-11 items-center justify-between gap-4">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <Link
+              href="/"
+              className="flex shrink-0 items-center gap-2 text-sm font-semibold tracking-tight text-[var(--ink)] no-underline"
+            >
+              <span className="framework-logo" aria-hidden="true"></span>
+              <span className="whitespace-nowrap">{t("header.brandTitle")}</span>
+            </Link>
+            <span className="hidden whitespace-nowrap rounded-sm border border-[var(--border)] bg-[var(--surface)] px-1.5 py-0.5 font-mono text-[11px] leading-none text-[var(--ink-muted)] sm:inline-block">
+              Next.js 16.4
             </span>
-            <span className="truncate">{t("header.brandTitle")}</span>
-          </Link>
-          <span className="hidden whitespace-nowrap rounded-sm border border-[var(--border)] bg-[var(--surface)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--ink-muted)] md:inline-block">
-            Next.js 16.4
-          </span>
-        </div>
-
-        <div className="flex items-center gap-2.5 min-w-0">
-          <nav
-            aria-label={t("header.navAriaLabel")}
-            className="flex items-center gap-1 overflow-x-auto"
-          >
-            {NAV_ITEMS.map((item) => {
-              const active = pathname === item.href;
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={`whitespace-nowrap rounded-sm px-2.5 py-1.5 text-xs font-medium transition-colors ${
-                    active
-                      ? "bg-[var(--ink)] text-white"
-                      : "text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)]"
-                  }`}
-                >
-                  {t(item.labelKey)}
-                </Link>
-              );
-            })}
-          </nav>
+          </div>
 
           <div
             role="group"
@@ -92,6 +68,30 @@ export function SiteHeader() {
             </button>
           </div>
         </div>
+
+        <nav
+          aria-label={t("header.navAriaLabel")}
+          className="flex flex-wrap items-center gap-1 border-t border-[var(--border)]/60 py-1.5"
+        >
+          {NAV_ITEMS.map((item) => {
+            const active =
+              pathname === item.href ||
+              (item.href !== "/" && Boolean(pathname?.startsWith(`${item.href}/`)));
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`whitespace-nowrap rounded-sm px-2 py-1 text-xs font-medium no-underline transition-colors ${
+                  active
+                    ? "bg-[var(--ink)] text-white"
+                    : "text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)]"
+                }`}
+              >
+                {t(item.labelKey)}
+              </Link>
+            );
+          })}
+        </nav>
       </div>
     </header>
   );

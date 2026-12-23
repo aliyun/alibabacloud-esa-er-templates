@@ -1,0 +1,4 @@
+{
+  "name": "nuxt-hybrid",
+  "installCommand": "npm ci"
+}
